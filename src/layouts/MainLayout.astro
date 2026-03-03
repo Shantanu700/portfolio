@@ -1,0 +1,101 @@
+---
+import "../styles/global.css";
+import { JOB_TITLE } from "@/lib/constants";
+
+const ogTitle = `Shantanu Gupta | ${JOB_TITLE} & Problem Solver`;
+const ogDescription = `Backend Engineer specializing in Django, React, PostgreSQL, and Celery. Focused on building scalable, high-performance systems and designing robust, production-grade architectures.`;
+const logoUrl = "/logo.svg";
+const siteUrl = "https://shantanu-gupta.tech/";
+const ogType = "website";
+const ogSiteName = "Shantanu | Portfolio";
+const keywords =
+  "Shantanu, Back-End Developer, Software Architect, Problem Solver, Django Developer, PostgreSQL, Postgres, SQL, Redis, Docker, TypeScript, Web Performance, Scalable Architecture, Indian Developer";
+
+const canonicalURL = new URL(Astro.url.pathname, siteUrl);
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Shantanu Gupta",
+  url: siteUrl,
+  sameAs: [
+    "https://github.com/shantanu700",
+    "https://linkedin.com/in/shantanu-gupta-81288b2a0",
+  ],
+  jobTitle: JOB_TITLE,
+  worksFor: {
+    "@type": "Organization",
+    name: "Team ERP",
+  },
+  studentOf: {
+    "@type": "CollegeOrUniversity",
+    name: "KIET Group of Institutions",
+  },
+  description: ogDescription,
+  image: new URL(logoUrl, siteUrl).href,
+  knowsAbout: [
+    "Back-End Development",
+    "Python",
+    "Django",
+    "drf",
+    "celery",
+    "PostgreSQL",
+    "Postgres",
+    "SQL",
+    "Redis",
+    "Docker",
+    "TypeScript",
+    "System Architecture",
+    "Web Performance",
+  ],
+};
+
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Shantanu's Portfolio",
+  url: siteUrl,
+  description: ogDescription,
+  author: "Shantanu Gutpa",
+};
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shantanu's Portfolio</title>
+    <meta name="description" content={ogDescription} />
+    <meta name="keywords" content={keywords} />
+    <meta name="author" content="Shantanu" />
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Open Graph tags -->
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={new URL(logoUrl, siteUrl)} />
+    <meta property="og:site_name" content={ogSiteName} />
+    <meta property="og:locale" content="en_CA" />
+
+    <!-- Twitter Card tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@Shantanu13524" />
+    <meta name="twitter:title" content={ogTitle} />
+    <meta name="twitter:description" content={ogDescription} />
+    <meta name="twitter:image" content={new URL(logoUrl, siteUrl)} />
+
+    <link rel="icon" type="image/svg+xml" href={logoUrl} sizes="any" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify([personSchema, websiteSchema])} />
+  </head>
+
+  <body class="bg-background text-foreground font-sans selection:bg-primary/30 selection:text-primary-foreground">
+    <main class="min-h-screen relative overflow-x-hidden">
+      <slot />
+    </main>
+  </body>
+</html>

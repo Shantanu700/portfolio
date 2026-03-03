@@ -1,0 +1,29 @@
+---
+import { AboutSection } from "@/components/portfolio/about-section";
+import { ContactSection } from "@/components/portfolio/contact-section";
+import { ExperienceSection } from "@/components/portfolio/experience-section";
+import { Footer } from "@/components/portfolio/footer";
+import { Header } from "@/components/portfolio/header";
+import { HeroSection } from "@/components/portfolio/hero-section";
+import { ProjectsSection } from "@/components/portfolio/projects-section";
+import MainLayout from "@/layouts/MainLayout.astro";
+import Loader from "@/components/ui/loader";
+---
+
+<MainLayout>
+  <Loader client:load />
+
+  <Header client:idle />
+
+  <HeroSection client:only="react"/>
+
+  <AboutSection />
+
+  <ExperienceSection />
+
+  <ProjectsSection />
+
+  <ContactSection />
+
+  <Footer />
+</MainLayout>
